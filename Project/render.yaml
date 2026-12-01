@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: 3d-queue-manager
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./3d_queue_manager.db
